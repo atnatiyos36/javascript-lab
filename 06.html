@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grade Calculator</title>
+</head>
+<body>
+  Name: <input type="text" id="name">
+  Mark: <input type="number" id="mark">
+  <button onclick="getGrade()">Get grade</button>
+  <p id="result"></p>
+
+  <script>
+    function getGrade() {
+      let name = document.getElementById("name").value;
+      let text = document.getElementById("mark").value;
+      let mark = Number(text);
+      let result = document.getElementById("result");
+      let grade = "";
+
+      if (text === "" || mark < 0 || mark > 100) {
+        result.textContent = "Please enter a mark between 0 and 100.";
+        return;
+      }
+
+      if (mark >= 90) {
+        grade = "A";
+      } else if (mark >= 80) {
+        grade = "B";
+      } else if (mark >= 70) {
+        grade = "C";
+      } else if (mark >= 60) {
+        grade = "D";
+      } else {
+        grade = "F";
+      }
+
+      result.textContent = name + ": " + mark + " → " + grade;
+    }
+  </script>
+</body>
+</html>

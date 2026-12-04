@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Counter</title>
+</head>
+<body>
+  <p id="count">0</p>
+  <button onclick="addOne()">Click me</button>
+
+  <script>
+    let clicks = 0;
+
+    function addOne() {
+      clicks = clicks + 1;
+      let p = document.getElementById("count");
+      p.textContent = clicks;
+      p.style.fontSize = (16 + clicks * 2) + "px";
+    }
+  </script>
+</body>
+</html>

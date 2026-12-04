@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Read a Link</title>
+</head>
+<body>
+  <a id="mylink" href="https://www.example.com">Visit our college</a>
+  <button onclick="showHref()">Show href</button>
+  <p id="output"></p>
+
+  <script>
+    function showHref() {
+      let link = document.getElementById("mylink");
+      document.getElementById("output").textContent = link.getAttribute("href");
+    }
+  </script>
+</body>
+</html>

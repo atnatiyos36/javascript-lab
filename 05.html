@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding-top: 40px;
+    }
+    .calculator {
+      background: #1c2f1a;
+      padding: 15px;
+      border-radius: 12px;
+      width: 280px;
+    }
+    #display {
+      background: #328498;
+      color: #552f2f;
+      font-size: 32px;
+      text-align: right;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      min-height: 40px;
+      overflow: hidden;
+    }
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      font-size: 20px;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      background: #361422;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #4a6278; }
+    .op { background: #e67e22; }
+    .op:hover { background: #f39c12; }
+    .zero { grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div id="display">0</div>
+    <div class="keys">
+      <button onclick="clearAll()">C</button>
+      <button onclick="backspace()">⌫</button>
+      <button class="op" onclick="pressOperator('%')">%</button>
+      <button class="op" onclick="pressOperator('/')">÷</button>
+
+      <button onclick="pressDigit('7')">7</button>
+      <button onclick="pressDigit('8')">8</button>
+      <button onclick="pressDigit('9')">9</button>
+      <button class="op" onclick="pressOperator('*')">×</button>
+
+      <button onclick="pressDigit('4')">4</button>
+      <button onclick="pressDigit('5')">5</button>
+      <button onclick="pressDigit('6')">6</button>
+      <button class="op" onclick="pressOperator('-')">−</button>
+
+      <button onclick="pressDigit('1')">1</button>
+      <button onclick="pressDigit('2')">2</button>
+      <button onclick="pressDigit('3')">3</button>
+      <button class="op" onclick="pressOperator('+')">+</button>
+
+      <button class="zero" onclick="pressDigit('0')">0</button>
+      <button onclick="pressDot()">.</button>
+      <button class="op" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById("display");
+    let current = "0";
+    let first = null;
+    let operator = null;
+    let newNumber = false;
+
+    function showDisplay() {
+      display.textContent = current;
+    }
+
+    function pressDigit(d) {
+      if (current === "Error" || newNumber) {
+        current = "0";
+        newNumber = false;
+      }
+      if (current === "0") {
+        current = d;
+      } else {
+        current = current + d;
+      }
+      showDisplay();
+    }
+
+    function pressDot() {
+      if (current === "Error" || newNumber) {
+        current = "0";
+        newNumber = false;
+      }
+      if (current.indexOf(".") === -1) {
+        current = current + ".";
+      }
+      showDisplay();
+    }
+
+    function pressOperator(op) {
+      if (current === "Error") {
+        return;
+      }
+      if (operator !== null && newNumber === false) {
+        calculate();
+      }
+      if (current === "Error") {
+        return;
+      }
+      first = Number(current);
+      operator = op;
+      newNumber = true;
+    }
+
+    function calculate() {
+      if (operator === null) {
+        return;
+      }
+      let second = Number(current);
+      let result = 0;
+
+      if (operator === "+") {
+        result = first + second;
+      } else if (operator === "-") {
+        result = first - second;
+      } else if (operator === "*") {
+        result = first * second;
+      } else if (operator === "/" || operator === "%") {
+        if (second === 0) {
+          current = "Error";
+          first = null;
+          operator = null;
+          showDisplay();
+          return;
+        }
+        if (operator === "/") {
+          result = first / second;
+        } else {
+          result = first % second;
+        }
+      }
+
+      result = Math.round(result * 10000000000) / 10000000000;
+      current = String(result);
+      first = null;
+      operator = null;
+      newNumber = true;
+      showDisplay();
+    }
+
+    function clearAll() {
+      current = "0";
+      first = null;
+      operator = null;
+      newNumber = false;
+      showDisplay();
+    }
+
+    function backspace() {
+      if (current === "Error" || newNumber) {
+        clearAll();
+        return;
+      }
+      current = current.slice(0, -1);
+      if (current === "" || current === "-") {
+        current = "0";
+      }
+      showDisplay();
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key >= "0" && e.key <= "9") {
+        pressDigit(e.key);
+      } else if (e.key === ".") {
+        pressDot();
+      } else if (e.key === "+" || e.key === "-" || e.key === "*" || e.key === "/" || e.key === "%") {
+        pressOperator(e.key);
+      } else if (e.key === "Enter" || e.key === "=") {
+        calculate();
+      } else if (e.key === "Backspace") {
+        backspace();
+      } else if (e.key === "Escape") {
+        clearAll();
+      }
+    });
+  </script>
+</body>
+</html>

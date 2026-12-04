@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add to an Array</title>
+</head>
+<body>
+  <input type="text" id="value">
+  <button onclick="addItem()">Add</button>
+  <button onclick="displayItems()">Display</button>
+  <pre id="output"></pre>
+
+  <script>
+    let items = [];
+
+    function addItem() {
+      let input = document.getElementById("value");
+      if (input.value === "") {
+        return;
+      }
+      items.push(input.value);
+      input.value = "";
+    }
+
+    function displayItems() {
+      let text = "";
+      for (let i = 0; i < items.length; i++) {
+        text = text + "Element " + i + " = " + items[i] + "\n";
+      }
+      document.getElementById("output").textContent = text;
+    }
+  </script>
+</body>
+</html>
